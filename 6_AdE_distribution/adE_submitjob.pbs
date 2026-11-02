@@ -1,0 +1,56 @@
+#!/bin/bash
+
+#SBATCH -J fairchem_adE			# Job name
+#SBATCH -o job_adE.o%j			# Output and error file name (%j expands to jobID)
+#SBATCH -N 1				# Total number of nodes requested
+#SBATCH --ntasks-per-node=1             # Number of cores requested per the compute node 
+#SBATCH --cpus-per-task=1			# Number of GPU
+#SBATCH --gres=gpu:1			# Number of GPU
+#SBATCH --time=7-00:00:00			# Time limit
+
+echo "==================== Job Info ===================="
+echo "SUBMIT_DATE              = "`date`
+echo "Job ID                   = "$SLURM_JOBID
+echo "Job NAME                 = "$SLURM_JOB_NAME
+echo "Job NODELIST             = "$SLURM_JOB_NODELIST
+echo "Number of NODES          = "$SLURM_NNODES
+echo "Number of TASKS          = "$SLURM_NTASKS
+echo "SLURM_NTASKS_PER_NODE    = "$SLURM_NTASKS_PER_NODE
+echo "SLURM_NPROCS             = "$SLURM_NPROCS
+echo "working directory        = "$SLURM_SUBMIT_DIR
+echo "=================================================="
+
+## Remove an existing module, which prevents conflicts between modules.
+module purge
+
+## Load modules for runing CUDA and MPI
+module load cudampi/12.2.2/gcc-11.3.0/openmpi-4.1.6
+
+## Running Section 
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+
+PYTHON=/home/yoho1011/miniconda3/envs/FC/bin/python
+SCRIPT=adE_unified.py
+
+
+$PYTHON $SCRIPT \
+  --source MG \
+  --input_csv targets_MG_btw8090.csv \
+  --hkl_mode specified \
+  --mattergen_result_root /home/yoho1011/CatRet/MATTERGEN/MatterGen/result \
+  --output_root MG_adE_btw8090
+
+$PYTHON $SCRIPT \
+  --source MG \
+  --input_csv targets_MG_btw8090.csv \
+  --hkl_mode default5 \
+  --mattergen_result_root /home/yoho1011/CatRet/MATTERGEN/MatterGen/result \
+  --output_root MG_adE_btw8090
+
+
+
+echo Closing Time is `date`
+
