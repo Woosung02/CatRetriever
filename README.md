@@ -95,3 +95,33 @@ This directory contains the workflow for constructing adsorption-energy distribu
 - `adE_submitjob.pbs`: Submits and runs `adE_unified.py`.
 
 - `chemical_environment.py`, `new_chemical_environment.py`, and `helpers.py`: Utility modules used by `adE_unified.py` to remove duplicate adslab structures during adsorption-site enumeration. These modules represent the local chemical environment around the adsorbate as a graph and identify duplicates based on graph similarity.
+
+
+
+
+**Development status:** The code and documentation are being organized for release. Detailed installation instructions, training commands, and runnable examples will be added progressively.
+
+## Contents
+
+- [Installation](#installation)
+- [Datasets](#datasets)
+- [Training](#training)
+- [Retrieval](#retrieval)
+- [Example Use and Applications](#example-use-and-applications)
+
+## Installation
+환경 (yml)
+
+## Datasets
+### Bulk Candidate Database
+### Paired Bulk–Slab Training Data
+
+## Training
+
+## Retrieval
+### Inputs and Outputs
+
+## Example Use and Applications
+### Retrieving Bulks for CatGPT-Generated Slabs
+### Expanding the Search Space with MatterGen
+### Evaluating Adsorption-Energy Distributions
