@@ -1,7 +1,34 @@
+**Development status:** The code and documentation are being organized for release. Detailed installation instructions, training commands, and runnable examples will be added progressively.
+
 # CatRetriever
 
-This repository contains the full CatRetriever workflow, from embedding CatGPT-generated query slabs to retrieving candidate bulk structures and evaluating their adsorption-energy distributions. The pipeline consists of the following six components.
+CatRetriever ranks candidate bulk structures for a given surface slab by comparing slab and bulk embeddings in a shared space.
 
+## Contents
+
+- [Installation](#installation)
+- [Datasets](#datasets)
+- [Training](#training)
+- [Retrieval](#retrieval)
+- [Example Use and Applications](#example-use-and-applications)
+
+
+## Installation
+
+Create and activate the Conda environment.
+
+```bash
+conda env create -f env.yml
+conda activate CatRetriever
+```
+
+## Pretrained model
+
+Use the pretrained checkpoint with your slab query embeddings and the released bulk embeddings for slab-to-bulk retrieval. No retraining is required. [CatRetriever.pt](CatRetriever.pt) · [Bulk embeddings](https://github.com/Woosung02/CatRetriever/releases)
+
+## Catalyst discovery workflow
+
+This repository contains the full CatRetriever workflow, from embedding CatGPT-generated query slabs to retrieving candidate bulk structures and evaluating their adsorption-energy distributions. The pipeline consists of the following six components.
 
 
 ## 1. `1_CatGPT_embedding`: Embedding CatGPT-Generated Slabs
@@ -15,7 +42,6 @@ Follow the steps below:
 3. Embed each bare slab CIF file and save the resulting NPZ file in `CatGPT_embedding_npzs/`. Run this step using `embed_CatGPT.py` and `CatGPT_embedding_submitjob.pbs`.
 
 
-
 ## 2. `2_MP_Data`: Materials Project Bulk Dataset
 
 This directory contains approximately 40,000 binary and ternary bulk structures obtained from the Materials Project. All structures satisfy the following thermodynamic criteria:
@@ -27,13 +53,11 @@ The directory contains:
 
 - `MP_bulk.csv`: Metadata for each bulk structure, including its Materials Project ID (`mpid`), formula, and chemical system.
 - `MP-bulk_embedding/`: NPZ embedding files for the bulk structures.
-
-
+  
 
 ## 3. `3_CatRetriever_ckpt`: Trained CatRetriever Checkpoint
 
 CatRetriever uses trained slab and bulk projectors to map the corresponding embeddings into a shared latent space. The parameters of the trained projectors are stored in `best.pt`.
-
 
 
 ## 4. `4_Score_slab&bulk`: Slab–Bulk Similarity Scoring
@@ -47,7 +71,6 @@ The workflow consists of three stages:
 3. **MP–MatterGen comparison:** After generating and embedding additional bulk candidates with MatterGen, rescore the query slabs and compare the best candidates from the Materials Project and MatterGen.
 
 Detailed instructions for running each Python script, together with descriptions of the generated CSV files, are provided in `README_실행 방법.md` in this directory.
-
 
 
 ## 5. `5_MatterGen`: Expanding the Bulk Search Space
@@ -68,7 +91,6 @@ This directory contains the workflow for embedding the generated MatterGen bulk 
 - `embed_mattergen_bulk.py`: Embeds the bulk structures generated for each chemical system in `../bulk_generation/bulk_generation_result/`.
 - `bulk_embedding_submitjob.pbs`: Submits and runs `embed_mattergen_bulk.py`.
 - `bulk_embedding_result/<chemical-system>/`: Stores the NPZ embedding files for the generated bulk structures, organized by chemical system.
-
 
 
 ## 6. `6_AdE_distribution`: Adsorption-Energy Distribution Analysis
@@ -97,31 +119,21 @@ This directory contains the workflow for constructing adsorption-energy distribu
 - `chemical_environment.py`, `new_chemical_environment.py`, and `helpers.py`: Utility modules used by `adE_unified.py` to remove duplicate adslab structures during adsorption-site enumeration. These modules represent the local chemical environment around the adsorbate as a graph and identify duplicates based on graph similarity.
 
 
+## Training
 
-
-**Development status:** The code and documentation are being organized for release. Detailed installation instructions, training commands, and runnable examples will be added progressively.
-
-# CatRetriever
-
-CatRetriever ranks candidate bulk structures for a given surface slab by comparing slab and bulk embeddings in a shared space.
-
-## Contents
-
-- [Installation](#installation)
-- [Datasets](#datasets)
-- [Training](#training)
-- [Retrieval](#retrieval)
-- [Example Use and Applications](#example-use-and-applications)
-
-
-## Installation
-
-Create and activate the Conda environment.
+To train a new CatRetriever model, download and extract `bulk-embeddings.tar` and `slab-embeddings.tar`. The two archives contain embeddings for the same 38,901 material IDs. [Download the embeddings](https://github.com/Woosung02/CatRetriever/releases) · [Bulk metadata](data/MP_bulk.csv)
 
 ```bash
-conda env create -f env.yml
-conda activate CatRetriever
+tar -xf bulk-embeddings.tar
+tar -xf slab-embeddings.tar
+
+python train.py \
+  --bulk_npz_dir data_MP_bulk_embed_oc20 \
+  --slab_npz_dir data_MP_slab_embed \
+  --out_dir outputs
 ```
+
+The model with the highest validation R@1 is saved to `outputs/<run_directory>/ckpts/best.pt`. Use this checkpoint for retrieval with your newly trained model.
 
 ## Datasets
 ### Bulk Candidate Database
@@ -136,3 +148,7 @@ conda activate CatRetriever
 ### Retrieving Bulks for CatGPT-Generated Slabs
 ### Expanding the Search Space with MatterGen
 ### Evaluating Adsorption-Energy Distributions
+
+## Citation
+
+Jungho Oh, Woosung Kim, Dong Hyeon Mok, Jonggeol Na, and Seoin Back (2026). *CatRetriever: Contrastive representation learning for slab-to-bulk retrieval in generative catalyst discovery*. Chemical Engineering Journal. [doi:10.1016/j.cej.2026.183775](https://doi.org/10.1016/j.cej.2026.183775)
