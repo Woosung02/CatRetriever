@@ -109,8 +109,18 @@ This directory contains the workflow for constructing adsorption-energy distribu
 - [Retrieval](#retrieval)
 - [Example Use and Applications](#example-use-and-applications)
 
+# CatRetriever
+
+CatRetriever ranks candidate bulk structures for a given surface slab by comparing slab and bulk embeddings in a shared space.
+
 ## Installation
-환경 (yml)
+
+Create and activate the Conda environment.
+
+```bash
+conda env create -f env.yml
+conda activate CatRetriever
+```
 
 ## Datasets
 ### Bulk Candidate Database
