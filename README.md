@@ -58,16 +58,6 @@ Use the pretrained checkpoint with your slab query embeddings and the released b
 
 
 
-## Retrieval
-### Inputs and Outputs
-
-## Example Use and Applications
-### Retrieving Bulks for CatGPT-Generated Slabs
-### Expanding the Search Space with MatterGen
-### Evaluating Adsorption-Energy Distributions
-
-
-
 ## Catalyst discovery workflow
 
 This repository contains the full CatRetriever workflow, from embedding CatGPT-generated query slabs to retrieving candidate bulk structures and evaluating their adsorption-energy distributions. The pipeline consists of the following six components.
