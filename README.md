@@ -7,8 +7,8 @@ CatRetriever ranks candidate bulk structures for a given surface slab by compari
 - [Installation](#installation)
 - [Datasets](#datasets)
 - [Training](#training)
-- [Retrieval](#retrieval)
-- [Example Use and Applications](#example-use-and-applications)
+- [Pretrained model](# pretrained-model)
+- [Catalyst discovery workflow](#Catalyst-discovery-workflow)
 
 
 ## Installation
