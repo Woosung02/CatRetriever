@@ -22,9 +22,10 @@ conda activate CatRetriever
 ```
 
 
+
 ## Pretrained model
 
-Use the pretrained checkpoint with your slab query embeddings and the released bulk embeddings for slab-to-bulk retrieval. No retraining is required. [CatRetriever.pt](CatRetriever.pt) · [Bulk embeddings](https://github.com/Woosung02/CatRetriever/releases)
+Use the pretrained [CatRetriever.pt](CatRetriever.pt) checkpoint for slab-to-bulk retrieval.
 
 
 
@@ -52,7 +53,7 @@ The paired embeddings are available as `bulk-embeddings.tar` and `slab-embedding
 
 ## Training
 
-To train a new CatRetriever model, download and extract `bulk-embeddings.tar` and `slab-embeddings.tar`. The two archives contain embeddings for the same 38,901 material IDs. [Download the embeddings](https://github.com/Woosung02/CatRetriever/releases) · [Bulk metadata](data/MP_bulk.csv)
+To train a new CatRetriever model, download and extract `bulk-embeddings.tar` and `slab-embeddings.tar`. The two archives contain embeddings for the same 38,901 material IDs. [Download the embeddings](https://github.com/Woosung02/CatRetriever/releases) 
 
 ```bash
 tar -xf bulk-embeddings.tar
