@@ -46,6 +46,8 @@ The model with the highest validation R@1 is saved to `outputs/<run_directory>/c
 
 Use the pretrained checkpoint with your slab query embeddings and the released bulk embeddings for slab-to-bulk retrieval. No retraining is required. [CatRetriever.pt](CatRetriever.pt) · [Bulk embeddings](https://github.com/Woosung02/CatRetriever/releases)
 
+
+
 ## Retrieval
 ### Inputs and Outputs
 
@@ -53,6 +55,8 @@ Use the pretrained checkpoint with your slab query embeddings and the released b
 ### Retrieving Bulks for CatGPT-Generated Slabs
 ### Expanding the Search Space with MatterGen
 ### Evaluating Adsorption-Energy Distributions
+
+
 
 ## Catalyst discovery workflow
 
