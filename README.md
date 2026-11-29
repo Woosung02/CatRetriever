@@ -107,13 +107,15 @@ This directory contains the workflow for constructing adsorption-energy distribu
 ### Materials Project Bulk Candidate Database
 ### Paired Bulk–Slab Training Data
 
-This directory contains approximately 40,000 binary and ternary bulk structures obtained from the Materials Project. All structures satisfy the following thermodynamic criteria:
-
+We obtained approximately 40,000 binary and ternary bulk structures from the Materials Project. All structures satisfy the following thermodynamic criteria:
 - Formation energy < 0 eV/atom
 - Energy above hull (`E_hull`) < 0.1 eV/atom
 
-The directory contains:
+We generated slabs from each bulk across five surface orientations and used UMA-s-1p1 (OC20) to obtain a 128-dimensional embedding for each bulk and slab. 
 
+The paired embeddings are available as bulk-embeddings.tar and slab-embeddings.tar in GitHub Releases.
+
+The GitHub Releases contain:
 - `MP_bulk.csv`: Metadata for each bulk structure, including its Materials Project ID (`mpid`), formula, and chemical system.
 - `MP-bulk_embedding/`: NPZ embedding files for the bulk structures.
 
