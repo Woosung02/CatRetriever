@@ -1,5 +1,3 @@
-**Development status:** The code and documentation are being organized for release. Detailed installation instructions, training commands, and runnable examples will be added progressively.
-
 # CatRetriever
 
 CatRetriever ranks candidate bulk structures for a given surface slab by comparing slab and bulk embeddings in a shared space.
@@ -152,3 +150,6 @@ The model with the highest validation R@1 is saved to `outputs/<run_directory>/c
 ## Citation
 
 Jungho Oh, Woosung Kim, Dong Hyeon Mok, Jonggeol Na, and Seoin Back (2026). *CatRetriever: Contrastive representation learning for slab-to-bulk retrieval in generative catalyst discovery*. Chemical Engineering Journal. [doi:10.1016/j.cej.2026.183775](https://doi.org/10.1016/j.cej.2026.183775)
+
+**Development status:** The code and documentation are being organized for release. Detailed installation instructions, training commands, and runnable examples will be added progressively.
+
