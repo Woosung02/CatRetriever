@@ -109,13 +109,14 @@ We obtained approximately 40,000 binary and ternary bulk structures from the Mat
 - Formation energy < 0 eV/atom
 - Energy above hull (`E_hull`) < 0.1 eV/atom
 
+The GitHub Releases contain `MP_bulk.csv`: Metadata for each bulk structure, including its Materials Project ID (`mpid`), formula, and chemical system.
+
 We generated slabs from each bulk across five surface orientations and used UMA-s-1p1 (OC20) to obtain a 128-dimensional embedding for each bulk and slab. 
 
-The paired embeddings are available as bulk-embeddings.tar and slab-embeddings.tar in GitHub Releases.
+The paired embeddings are available as `bulk-embeddings.tar` and `slab-embeddings.tar` in GitHub Releases.
 
-The GitHub Releases contain:
-- `MP_bulk.csv`: Metadata for each bulk structure, including its Materials Project ID (`mpid`), formula, and chemical system.
-- `MP-bulk_embedding/`: NPZ embedding files for the bulk structures.
+
+
 
 
 ## Training
