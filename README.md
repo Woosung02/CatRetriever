@@ -21,8 +21,18 @@ conda activate CatRetriever
 ```
 
 ## Datasets
-### Bulk Candidate Database
+### Materials Project Bulk Candidate Database
 ### Paired Bulk–Slab Training Data
+
+This directory contains approximately 40,000 binary and ternary bulk structures obtained from the Materials Project. All structures satisfy the following thermodynamic criteria:
+
+- Formation energy < 0 eV/atom
+- Energy above hull (`E_hull`) < 0.1 eV/atom
+
+The directory contains:
+
+- `MP_bulk.csv`: Metadata for each bulk structure, including its Materials Project ID (`mpid`), formula, and chemical system.
+- `MP-bulk_embedding/`: NPZ embedding files for the bulk structures.
 
 
 ## Training
@@ -72,24 +82,6 @@ Follow the steps below:
 1. Remove the adsorbate from each `adslab.cif` structure to obtain the corresponding bare `slab.cif` structure. Save the resulting CIF files in `CatGPT_bare_slab_cifs/`.
 2. Extract the index, formula, chemical system, adsorption energy (`adE`), and Miller index (`hkl`) of each generated adslab, and save this information in a CSV file. Follow the format of `예시_CatGPT_slab.csv` provided in this directory.
 3. Embed each bare slab CIF file and save the resulting NPZ file in `CatGPT_embedding_npzs/`. Run this step using `embed_CatGPT.py` and `CatGPT_embedding_submitjob.pbs`.
-
-
-## 2. `2_MP_Data`: Materials Project Bulk Dataset
-
-This directory contains approximately 40,000 binary and ternary bulk structures obtained from the Materials Project. All structures satisfy the following thermodynamic criteria:
-
-- Formation energy < 0 eV/atom
-- Energy above hull (`E_hull`) < 0.1 eV/atom
-
-The directory contains:
-
-- `MP_bulk.csv`: Metadata for each bulk structure, including its Materials Project ID (`mpid`), formula, and chemical system.
-- `MP-bulk_embedding/`: NPZ embedding files for the bulk structures.
-  
-
-## 3. `3_CatRetriever_ckpt`: Trained CatRetriever Checkpoint
-
-CatRetriever uses trained slab and bulk projectors to map the corresponding embeddings into a shared latent space. The parameters of the trained projectors are stored in `best.pt`.
 
 
 ## 4. `4_Score_slab&bulk`: Slab–Bulk Similarity Scoring
