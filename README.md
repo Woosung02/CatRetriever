@@ -30,7 +30,7 @@ Use the pretrained checkpoint with your slab query embeddings and the released b
 
 ## Catalyst discovery workflow
 
-This directory contains the full CatRetriever workflow, from embedding CatGPT-generated query slabs to retrieving candidate bulk structures and evaluating their adsorption-energy distributions. The pipeline consists of the following six components.
+This directory contains the full CatRetriever workflow, from embedding CatGPT-generated query slabs to retrieving candidate bulk structures and evaluating their adsorption-energy distributions.
 
 
 
