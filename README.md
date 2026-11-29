@@ -101,6 +101,10 @@ This directory contains the workflow for constructing adsorption-energy distribu
 
 **Development status:** The code and documentation are being organized for release. Detailed installation instructions, training commands, and runnable examples will be added progressively.
 
+# CatRetriever
+
+CatRetriever ranks candidate bulk structures for a given surface slab by comparing slab and bulk embeddings in a shared space.
+
 ## Contents
 
 - [Installation](#installation)
@@ -109,9 +113,6 @@ This directory contains the workflow for constructing adsorption-energy distribu
 - [Retrieval](#retrieval)
 - [Example Use and Applications](#example-use-and-applications)
 
-# CatRetriever
-
-CatRetriever ranks candidate bulk structures for a given surface slab by comparing slab and bulk embeddings in a shared space.
 
 ## Installation
 
