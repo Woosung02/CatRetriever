@@ -65,4 +65,4 @@ This directory contains the workflow for constructing adsorption-energy distribu
 
 - `adE_submitjob.pbs`: Submits and runs `adE_unified.py`.
 
-- `chemical_environment.py`, `new_chemical_environment.py`, and `helpers.py`: Utility modules used by `adE_unified.py` to remove duplicate adslab structures during adsorption-site enumeration. These modules represent the local chemical environment around the adsorbate as a graph and identify duplicates based on graph similarity.
+- `chemical_environment.py`, `new_chemical_environment.py`, and `helpers.py`: Utility modules used by `adE_unified.py` to remove duplicate adslab structures during adsorption-site enumeration. These modules represent the local chemical environment around the adsorbate as a graph and identify duplicates based on graph similarity. We adapted these from SurfGraph, as described by Deshpande, Maxson, and Greeley (2020).
