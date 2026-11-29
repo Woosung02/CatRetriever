@@ -59,14 +59,14 @@ Detailed instructions for running each Python script, together with descriptions
 
 MatterGen is used to expand the bulk-structure search space beyond the Materials Project database when the initial retrieval step fails to identify a sufficiently similar bulk candidate.
 
-### `bulk_generation/`: Bulk Structure Generation
+**`bulk_generation/`: Bulk Structure Generation**
 
 This directory contains the files required to generate bulk structures for specified chemical systems.
 
 - `bulk_generation_submitjob.pbs`: Generates MatterGen bulk candidates for the chemical systems of the low-score query slabs identified by `select_low_score_targets.py` in Section 4. An `E_hull` criterion is imposed during generation.
 - `bulk_generation_result/<chemical-system>/`: Stores the generated bulk structures as CIF and EXTXYZ files for each chemical system.
 
-### `bulk_embedding/`: MatterGen Bulk Embedding
+**`bulk_embedding/`: MatterGen Bulk Embedding**
 
 This directory contains the workflow for embedding the generated MatterGen bulk structures.
 
