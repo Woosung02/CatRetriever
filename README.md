@@ -20,37 +20,6 @@ conda env create -f env.yml
 conda activate CatRetriever
 ```
 
-## Datasets
-### Materials Project Bulk Candidate Database
-### Paired Bulk–Slab Training Data
-
-This directory contains approximately 40,000 binary and ternary bulk structures obtained from the Materials Project. All structures satisfy the following thermodynamic criteria:
-
-- Formation energy < 0 eV/atom
-- Energy above hull (`E_hull`) < 0.1 eV/atom
-
-The directory contains:
-
-- `MP_bulk.csv`: Metadata for each bulk structure, including its Materials Project ID (`mpid`), formula, and chemical system.
-- `MP-bulk_embedding/`: NPZ embedding files for the bulk structures.
-
-
-## Training
-
-To train a new CatRetriever model, download and extract `bulk-embeddings.tar` and `slab-embeddings.tar`. The two archives contain embeddings for the same 38,901 material IDs. [Download the embeddings](https://github.com/Woosung02/CatRetriever/releases) · [Bulk metadata](data/MP_bulk.csv)
-
-```bash
-tar -xf bulk-embeddings.tar
-tar -xf slab-embeddings.tar
-
-python train.py \
-  --bulk_npz_dir data_MP_bulk_embed_oc20 \
-  --slab_npz_dir data_MP_slab_embed \
-  --out_dir outputs
-```
-
-The model with the highest validation R@1 is saved to `outputs/<run_directory>/ckpts/best.pt`. Use this checkpoint for retrieval with your newly trained model.
-
 
 ## Pretrained model
 
@@ -131,6 +100,39 @@ This directory contains the workflow for constructing adsorption-energy distribu
 - `adE_submitjob.pbs`: Submits and runs `adE_unified.py`.
 
 - `chemical_environment.py`, `new_chemical_environment.py`, and `helpers.py`: Utility modules used by `adE_unified.py` to remove duplicate adslab structures during adsorption-site enumeration. These modules represent the local chemical environment around the adsorbate as a graph and identify duplicates based on graph similarity.
+
+
+## Datasets
+### Materials Project Bulk Candidate Database
+### Paired Bulk–Slab Training Data
+
+This directory contains approximately 40,000 binary and ternary bulk structures obtained from the Materials Project. All structures satisfy the following thermodynamic criteria:
+
+- Formation energy < 0 eV/atom
+- Energy above hull (`E_hull`) < 0.1 eV/atom
+
+The directory contains:
+
+- `MP_bulk.csv`: Metadata for each bulk structure, including its Materials Project ID (`mpid`), formula, and chemical system.
+- `MP-bulk_embedding/`: NPZ embedding files for the bulk structures.
+
+
+## Training
+
+To train a new CatRetriever model, download and extract `bulk-embeddings.tar` and `slab-embeddings.tar`. The two archives contain embeddings for the same 38,901 material IDs. [Download the embeddings](https://github.com/Woosung02/CatRetriever/releases) · [Bulk metadata](data/MP_bulk.csv)
+
+```bash
+tar -xf bulk-embeddings.tar
+tar -xf slab-embeddings.tar
+
+python train.py \
+  --bulk_npz_dir data_MP_bulk_embed_oc20 \
+  --slab_npz_dir data_MP_slab_embed \
+  --out_dir outputs
+```
+
+The model with the highest validation R@1 is saved to `outputs/<run_directory>/ckpts/best.pt`. Use this checkpoint for retrieval with your newly trained model.
+
 
 ## Citation
 
