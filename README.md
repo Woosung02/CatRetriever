@@ -20,9 +20,23 @@ conda env create -f env.yml
 conda activate CatRetriever
 ```
 
+## Datasets
+### Bulk Candidate Database
+### Paired Bulk–Slab Training Data
+
+## Training
+
 ## Pretrained model
 
 Use the pretrained checkpoint with your slab query embeddings and the released bulk embeddings for slab-to-bulk retrieval. No retraining is required. [CatRetriever.pt](CatRetriever.pt) · [Bulk embeddings](https://github.com/Woosung02/CatRetriever/releases)
+
+## Retrieval
+### Inputs and Outputs
+
+## Example Use and Applications
+### Retrieving Bulks for CatGPT-Generated Slabs
+### Expanding the Search Space with MatterGen
+### Evaluating Adsorption-Energy Distributions
 
 ## Catalyst discovery workflow
 
@@ -132,20 +146,6 @@ python train.py \
 ```
 
 The model with the highest validation R@1 is saved to `outputs/<run_directory>/ckpts/best.pt`. Use this checkpoint for retrieval with your newly trained model.
-
-## Datasets
-### Bulk Candidate Database
-### Paired Bulk–Slab Training Data
-
-## Training
-
-## Retrieval
-### Inputs and Outputs
-
-## Example Use and Applications
-### Retrieving Bulks for CatGPT-Generated Slabs
-### Expanding the Search Space with MatterGen
-### Evaluating Adsorption-Energy Distributions
 
 ## Citation
 
