@@ -104,8 +104,6 @@ This directory contains the workflow for constructing adsorption-energy distribu
 
 
 ## Datasets
-### Materials Project Bulk Candidate Database
-### Paired Bulk–Slab Training Data
 
 We obtained approximately 40,000 binary and ternary bulk structures from the Materials Project. All structures satisfy the following thermodynamic criteria:
 - Formation energy < 0 eV/atom
