@@ -29,7 +29,7 @@ Use the pretrained [CatRetriever.pt](CatRetriever.pt) checkpoint for slab-to-bul
 
 ## Catalyst discovery workflow
 
-Use [CatGPT](https://github.com/SeoinBack/CatGPT) to generate query structures, remove the adsorbates, and embed the bare slabs with [embed_slabs.py](embed_slabs.py). In this example, the resulting CatGPT embeddings are used only for testing and retrieval; training uses the precomputed MP bulk–slab embeddings provided in Releases.
+Use [CatGPT](https://github.com/SeoinBack/CatGPT) to generate query structures, remove the adsorbates, and embed the bare slabs with [embed_slabs.py](scripts/embed_slabs.py). In this example, the resulting CatGPT embeddings are used only for testing and retrieval; training uses the precomputed MP bulk–slab embeddings provided in Releases.
 
 Prepare query metadata following [catgpt_slabs.csv](data/catgpt_slabs.csv). Obtain access to the [UMA models](https://huggingface.co/facebook/UMA) and run `hf auth login` before embedding.
 
