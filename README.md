@@ -40,7 +40,7 @@ python embed_slabs.py \
 
 python retrieve.py \
   --slab_npz_dir outputs/catgpt_embeddings \
-  --slab_metadata examples/catgpt_slabs.csv \
+  --slab_metadata data/catgpt_slabs.csv \
   --bulk_npz_dir data_MP_bulk_embed_oc20 \
   --out_csv outputs/retrieval.csv
 ```
@@ -52,7 +52,7 @@ Use [select_targets.py](select_targets.py) to select retrieved bulk candidates a
 ```bash
 python select_targets.py \
   --scores outputs/retrieval.csv \
-  --slab_metadata examples/catgpt_slabs.csv \
+  --slab_metadata data/catgpt_slabs.csv \
   --threshold 0.84
 
 export MP_API_KEY="your_materials_project_api_key"
