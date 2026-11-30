@@ -34,7 +34,7 @@ Use [CatGPT](https://github.com/SeoinBack/CatGPT) to generate query structures, 
 Prepare query metadata following [catgpt_slabs.csv](data/catgpt_slabs.csv). Obtain access to the [UMA models](https://huggingface.co/facebook/UMA) and run `hf auth login` before embedding.
 
 ```bash
-python embed_slabs.py \
+python -m scripts.embed_slabs \
   --input_dir data/catgpt_slabs \
   --out_dir outputs/catgpt_embeddings
 
@@ -50,13 +50,13 @@ Generative models can be used to expand the bulk search space. In this work, we 
 Use [select_targets.py](scripts/select_targets.py) to select retrieved bulk candidates and [adsorption_energy.py](scripts/adsorption_energy.py) to calculate their adsorption-energy distributions. The same calculation script accepts MP and MatterGen targets, separately or together.
 
 ```bash
-python select_targets.py \
+python -m scripts.select_targets \
   --scores outputs/retrieval.csv \
   --slab_metadata data/catgpt_slabs.csv \
   --threshold 0.84
 
 export MP_API_KEY="your_materials_project_api_key"
-python adsorption_energy.py \
+python -m scripts.adsorption_energy \
   --targets outputs/targets/mp_targets.csv \
   --hkl_mode query \
   --out_dir outputs/adsorption_mp
@@ -98,4 +98,3 @@ The model with the highest validation R@1 is saved to `outputs/<run_directory>/c
 Jungho Oh, Woosung Kim, Dong Hyeon Mok, Jonggeol Na, and Seoin Back (2026). *CatRetriever: Contrastive representation learning for slab-to-bulk retrieval in generative catalyst discovery*. Chemical Engineering Journal. [doi:10.1016/j.cej.2026.183775](https://doi.org/10.1016/j.cej.2026.183775)
 
 **Development status:** The code and documentation are being organized for release. Detailed installation instructions, training commands, and runnable examples will be added progressively.
-
