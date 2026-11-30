@@ -45,7 +45,7 @@ python retrieve.py \
   --out_csv outputs/retrieval.csv
 ```
 
-Generative models can be used to expand the bulk search space. In this work, we used [MatterGen](https://github.com/microsoft/mattergen) to generate additional bulk candidates. Example scripts for generation and embedding are provided in [generate_bulks.py](generate_bulks.py) and [embed_bulks.py](embed_bulks.py). See the [expansion example](docs/discovery.md) for selection and retrieval commands.
+Generative models can be used to expand the bulk search space. In this work, we used [MatterGen](https://github.com/microsoft/mattergen) to generate additional bulk candidates. Example scripts for generation and embedding are provided in [generate_bulks.py](scripts/generate_bulks.py) and [embed_bulks.py](scripts/embed_bulks.py). See the [expansion example](docs/discovery.md) for selection and retrieval commands.
 
 Use [select_targets.py](select_targets.py) to select retrieved bulk candidates and [adsorption_energy.py](adsorption_energy.py) to calculate their adsorption-energy distributions. The same calculation script accepts MP and MatterGen targets, separately or together.
 
