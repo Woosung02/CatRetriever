@@ -64,7 +64,7 @@ python adsorption_energy.py \
 
 The default adsorbate is `*N`. Choose `default5` for (100), (110), (111), (210), and (221); `query` for the CatGPT query Miller indices; or `custom --hkls "1,0,0" "1,1,1"` for your own facets. The selection threshold defaults to the study value of 0.84 and can be changed; retrieval scores are saved independently of this cutoff. See [data formats and calculation settings](docs/data_formats.md).
 
-The code used to identify duplicate adsorption configurations was adapted from [SurfGraph](https://gitlab.com/jgreeley-group/graph-theory-surfaces), as described by [Deshpande, Maxson, and Greeley (2020)](https://doi.org/10.1038/s41524-020-0345-2).
+Duplicate adsorption configurations are identified using code adapted from [SurfGraph](https://gitlab.com/jgreeley-group/graph-theory-surfaces).
 
 
 ## Dataset
